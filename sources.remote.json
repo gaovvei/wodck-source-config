@@ -1,7 +1,45 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-30T02:46:23.832Z",
+  "updatedAt": "2026-11-27T10:50:41.049Z",
   "note": "WoDCK News 源配置（远程下发）。格式见 docs/81；只描述怎么取，不含可执行代码。",
-  "sources": [],
-  "revision": 4
+  "sources": [
+    {
+      "id": "wallstcn",
+      "kind": "json",
+      "name": "华尔街见闻·快讯",
+      "group": "finance",
+      "site": "wallstreetcn.com",
+      "ttl": 120,
+      "live": true,
+      "limit": 30,
+      "request": {
+        "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=global-channel&client=pc&limit=30",
+        "headers": {
+          "accept": "application/json",
+          "referer": "https://wallstreetcn.com/live"
+        }
+      },
+      "list": "data.items",
+      "fields": {
+        "title": {
+          "path": "title",
+          "fallback": "content_text",
+          "max": 140
+        },
+        "url": {
+          "path": "id",
+          "prefix": "https://wallstreetcn.com/livenews/"
+        },
+        "desc": {
+          "path": "content_text",
+          "max": 140
+        },
+        "time": {
+          "path": "display_time",
+          "type": "unix"
+        }
+      }
+    }
+  ],
+  "revision": 5
 }
