@@ -1,0 +1,83 @@
+name: TMDB 每日榜单
+
+# 每日 01:17 UTC = 北京时间 09:17；手动触发走 Actions → Run workflow。
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tmdb-catalog-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 生成并校验目录
+        env:
+          TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          rm -f tmdb-catalog.next.json
+          node scripts/build-tmdb-catalog.cjs tmdb-catalog.next.json
+
+      - name: 提交并等待 Pages 生效
+        run: |
+          set -euo pipefail
+          cp tmdb-catalog.next.json tmdb-catalog.json
+          git config user.name "wodck-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tmdb-catalog.json
+          if git diff --cached --quiet; then
+            echo "目录内容与线上一致，无需提交"
+          else
+            AT=$(node -p "require('./tmdb-catalog.json').at")
+            git commit -m "chore: TMDB catalog ${AT}"
+            git push
+          fi
+          URL="https://gaovvei.github.io/wodck-source-config/tmdb-catalog.json"
+          for i in $(seq 1 24); do
+            sleep 10
+            if curl -fsS "${URL}?t=$(date +%s%N)" -o /tmp/tmdb-readback.json; then
+              if node -e '
+                const fs=require("fs");
+                const local=require("./tmdb-catalog.json");
+                const back=JSON.parse(fs.readFileSync("/tmp/tmdb-readback.json","utf8"));
+                if(back.at!==local.at) process.exit(1);
+                const keys=["trending","now","top","action","comedy","scifi","animation","drama"];
+                if(JSON.stringify((back.rows||[]).map(r=>r.key))!==JSON.stringify(keys)) process.exit(2);
+              '; then
+                echo "✓ Pages 已生效：${URL}"
+                exit 0
+              fi
+            fi
+          done
+          echo "× 4 分钟内未在公开地址看到新目录（提交可能已成功）"
+          exit 1
+
+      - name: 发布摘要
+        if: always()
+        run: |
+          {
+            echo "### TMDB 榜单发布"
+            echo "- 触发：${{ github.event_name }}"
+            echo "- 分区：8"
+            echo "- 目录地址：https://gaovvei.github.io/wodck-source-config/tmdb-catalog.json"
+            if [ -f tmdb-catalog.next.json ]; then
+              echo "- 目录时间：$(node -p "require('./tmdb-catalog.next.json').at")"
+              echo "- 条目数：$(node -p "require('./tmdb-catalog.next.json').rows.reduce((n,r)=>n+r.items.length,0)")"
+            else
+              echo "- 目录时间：未生成（见日志失败阶段）"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
