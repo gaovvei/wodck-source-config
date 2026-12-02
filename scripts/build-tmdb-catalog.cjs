@@ -121,7 +121,8 @@ async function build(token) {
         entry.directors = (Array.isArray(credits.crew) ? credits.crew : [])
           .filter((p) => String(p.job || '') === 'Director').map((p) => clean(p.name, 80)).filter(Boolean).slice(0, 4);
         entry.actors = (Array.isArray(credits.cast) ? credits.cast : [])
-          .map((p) => ({ name: clean(p.name, 80), role: clean(p.character, 80) || '演员' }))
+          .map((p) => ({ name: clean(p.name, 80), role: clean(p.character, 80) || '演员',
+            photo: /^\/[A-Za-z0-9._-]+\.(?:jpg|png)$/i.test(p.profile_path || '') ? p.profile_path : '' }))
           .filter((p) => p.name).slice(0, 12);
       } catch (error) { log('credits:' + id, error.message); }
       try {
