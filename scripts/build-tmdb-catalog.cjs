@@ -45,6 +45,7 @@ function toCard(data) {
     poster_path: image(data.poster_path), backdrop_path: image(data.backdrop_path),
     vote_average: Number(data.vote_average) || 0, vote_count: Number(data.vote_count) || 0,
     imdb_id: /^tt[0-9]{4,}$/.test(data.imdb_id || '') ? data.imdb_id : '',
+    homepage: /^https:\/\//i.test(data.homepage || '') ? clean(data.homepage, 300) : '',
     runtime: Math.max(0, Math.floor(Number(data.runtime) || 0)),
     genres: (Array.isArray(data.genres) ? data.genres : []).slice(0, 10)
       .map((g) => clean(g && g.name, 40)).filter(Boolean),
@@ -106,10 +107,33 @@ async function build(token) {
       } catch (error) { log('enrich:' + id, error.message); }
     }));
   }
-  const catalog = { version: 1, at: Date.now(), rows: rows.map((row) => ({
-    key: row.key,
-    items: row.items.map((card) => seen.get(card.id) || card),
-  })) };
+  /* 详情资料按需消费：只进 details 账，不塞进列表卡。失败只记阶段，旧目录仍能读。 */
+  const details = {};
+  for (let i = 0; i < ids.length; i += 4) {
+    await Promise.all(ids.slice(i, i + 4).map(async (id) => {
+      const card = seen.get(id) || {};
+      const links = [{ name: 'TMDB', url: 'https://www.themoviedb.org/movie/' + encodeURIComponent(id) }];
+      if (card.imdb_id) links.push({ name: 'IMDb', url: 'https://www.imdb.com/title/' + encodeURIComponent(card.imdb_id) + '/' });
+      if (card.homepage) links.push({ name: '官方网站', url: card.homepage });
+      const entry = { directors: [], actors: [], similar: [], links };
+      try {
+        const credits = await get('/movie/' + id + '/credits', token);
+        entry.directors = (Array.isArray(credits.crew) ? credits.crew : [])
+          .filter((p) => String(p.job || '') === 'Director').map((p) => clean(p.name, 80)).filter(Boolean).slice(0, 4);
+        entry.actors = (Array.isArray(credits.cast) ? credits.cast : [])
+          .map((p) => ({ name: clean(p.name, 80), role: clean(p.character, 80) || '演员' }))
+          .filter((p) => p.name).slice(0, 12);
+      } catch (error) { log('credits:' + id, error.message); }
+      try {
+        const similar = await get('/movie/' + id + '/similar', token);
+        entry.similar = (Array.isArray(similar.results) ? similar.results : []).map(toCard).filter(Boolean).slice(0, 8);
+      } catch (error) { log('similar:' + id, error.message); }
+      details[id] = entry;
+    }));
+  }
+  const catalog = { version: 1, at: Date.now(),
+    rows: rows.map((row) => ({ key: row.key, items: row.items.map((card) => seen.get(card.id) || card) })),
+    details };
   validate(catalog);
   return catalog;
 }
