@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T03:39:32Z",
+  "updatedAt": "2026-12-03T03:44:34Z",
   "note": "WoDCK News 源配置（远程下发）。格式见 docs/81；只描述怎么取，不含可执行代码。",
   "sources": [
     {
@@ -43,7 +43,8 @@
         "param": "cursor",
         "next": "data.next_cursor",
         "initialPages": 2,
-        "fromTime": true
+        "fromTime": true,
+        "olderLimit": 30
       }
     },
     {
@@ -83,5 +84,5 @@
       }
     }
   ],
-  "revision": 6
+  "revision": 7
 }
