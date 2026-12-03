@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-27T10:50:41.049Z",
+  "updatedAt": "2026-12-03T03:39:32Z",
   "note": "WoDCK News 源配置（远程下发）。格式见 docs/81；只描述怎么取，不含可执行代码。",
   "sources": [
     {
@@ -11,9 +11,9 @@
       "site": "wallstreetcn.com",
       "ttl": 120,
       "live": true,
-      "limit": 30,
+      "limit": 50,
       "request": {
-        "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=global-channel&client=pc&limit=30",
+        "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=global-channel&client=pc&limit=50",
         "headers": {
           "accept": "application/json",
           "referer": "https://wallstreetcn.com/live"
@@ -38,8 +38,50 @@
           "path": "display_time",
           "type": "unix"
         }
+      },
+      "paging": {
+        "param": "cursor",
+        "next": "data.next_cursor",
+        "initialPages": 2,
+        "fromTime": true
+      }
+    },
+    {
+      "id": "kr36",
+      "kind": "rss",
+      "name": "36氪·最新",
+      "group": "tech",
+      "site": "36kr.com",
+      "ttl": 900,
+      "limit": 25,
+      "request": {
+        "url": "https://www.36kr.com/feed"
+      }
+    },
+    {
+      "id": "mittechreview",
+      "kind": "rss",
+      "name": "MIT Technology Review",
+      "group": "tech",
+      "site": "technologyreview.com",
+      "ttl": 1800,
+      "limit": 20,
+      "request": {
+        "url": "https://www.technologyreview.com/feed/"
+      }
+    },
+    {
+      "id": "nprworld",
+      "kind": "rss",
+      "name": "NPR·全球新闻",
+      "group": "news",
+      "site": "npr.org",
+      "ttl": 1800,
+      "limit": 20,
+      "request": {
+        "url": "https://feeds.npr.org/1004/rss.xml"
       }
     }
   ],
-  "revision": 5
+  "revision": 6
 }
