@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T03:44:34Z",
+  "updatedAt": "2026-12-04T12:16:08Z",
   "note": "WoDCK News 源配置（远程下发）。格式见 docs/81；只描述怎么取，不含可执行代码。",
   "sources": [
     {
@@ -11,9 +11,9 @@
       "site": "wallstreetcn.com",
       "ttl": 120,
       "live": true,
-      "limit": 50,
+      "limit": 20,
       "request": {
-        "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=global-channel&client=pc&limit=50",
+        "url": "https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=global-channel&client=pc&limit=20",
         "headers": {
           "accept": "application/json",
           "referer": "https://wallstreetcn.com/live"
@@ -44,7 +44,7 @@
         "next": "data.next_cursor",
         "initialPages": 2,
         "fromTime": true,
-        "olderLimit": 30
+        "olderLimit": 20
       }
     },
     {
@@ -82,7 +82,19 @@
       "request": {
         "url": "https://feeds.npr.org/1004/rss.xml"
       }
+    },
+    {
+      "id": "mydrivers",
+      "kind": "rss",
+      "name": "快科技·最新",
+      "group": "tech",
+      "site": "mydrivers.com",
+      "ttl": 300,
+      "limit": 30,
+      "request": {
+        "url": "https://plink.anyfeeder.com/mydrivers"
+      }
     }
   ],
-  "revision": 7
+  "revision": 8
 }
