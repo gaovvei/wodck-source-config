@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 3,
+  "revision": 4,
   "endpoints": {
     "tencentQuotes": "http://qt.gtimg.cn/q=",
     "sinaQuotes": "https://hq.sinajs.cn/list=",
@@ -448,5 +448,135 @@
       106,
       107
     ]
-  }
+  },
+  "statements": [
+    {
+      "report": "RPT_DMSK_FN_CASHFLOW",
+      "title": "现金流量",
+      "fields": [
+        {
+          "key": "NETCASH_OPERATE",
+          "label": "经营现金流净额",
+          "unit": "元"
+        },
+        {
+          "key": "NETCASH_INVEST",
+          "label": "投资现金流净额",
+          "unit": "元"
+        },
+        {
+          "key": "NETCASH_FINANCE",
+          "label": "筹资现金流净额",
+          "unit": "元"
+        },
+        {
+          "key": "CONSTRUCT_LONG_ASSET",
+          "label": "购建长期资产支出",
+          "unit": "元"
+        },
+        {
+          "key": "SALES_SERVICES",
+          "label": "销售收现",
+          "unit": "元"
+        },
+        {
+          "key": "PAY_STAFF_CASH",
+          "label": "支付职工现金",
+          "unit": "元"
+        }
+      ]
+    },
+    {
+      "report": "RPT_DMSK_FN_BALANCE",
+      "title": "资产负债",
+      "fields": [
+        {
+          "key": "TOTAL_ASSETS",
+          "label": "总资产",
+          "unit": "元"
+        },
+        {
+          "key": "TOTAL_LIABILITIES",
+          "label": "总负债",
+          "unit": "元"
+        },
+        {
+          "key": "TOTAL_EQUITY",
+          "label": "股东权益",
+          "unit": "元"
+        },
+        {
+          "key": "DEBT_ASSET_RATIO",
+          "label": "资产负债率",
+          "unit": "%"
+        },
+        {
+          "key": "MONETARYFUNDS",
+          "label": "货币资金",
+          "unit": "元"
+        },
+        {
+          "key": "INVENTORY",
+          "label": "存货",
+          "unit": "元"
+        },
+        {
+          "key": "ACCOUNTS_RECE",
+          "label": "应收账款",
+          "unit": "元"
+        },
+        {
+          "key": "ACCOUNTS_PAYABLE",
+          "label": "应付账款",
+          "unit": "元"
+        }
+      ]
+    },
+    {
+      "report": "RPT_DMSK_FN_INCOME",
+      "title": "利润表",
+      "fields": [
+        {
+          "key": "OPERATE_PROFIT",
+          "label": "营业利润",
+          "unit": "元"
+        },
+        {
+          "key": "DEDUCT_PARENT_NETPROFIT",
+          "label": "扣非归母净利",
+          "unit": "元"
+        },
+        {
+          "key": "TOTAL_PROFIT",
+          "label": "利润总额",
+          "unit": "元"
+        },
+        {
+          "key": "INCOME_TAX",
+          "label": "所得税费用",
+          "unit": "元"
+        },
+        {
+          "key": "SALE_EXPENSE",
+          "label": "销售费用",
+          "unit": "元"
+        },
+        {
+          "key": "MANAGE_EXPENSE",
+          "label": "管理费用",
+          "unit": "元"
+        },
+        {
+          "key": "FINANCE_EXPENSE",
+          "label": "财务费用",
+          "unit": "元"
+        },
+        {
+          "key": "TOTAL_OPERATE_COST",
+          "label": "营业总成本",
+          "unit": "元"
+        }
+      ]
+    }
+  ]
 }
