@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "finance": {
+    "endpoint": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+    "report": "RPT_F10_FINANCE_MAINFINADATA",
+    "periods": 8,
+    "fields": {
+      "code": "SECURITY_CODE",
+      "secucode": "SECUCODE",
+      "date": "REPORT_DATE",
+      "period": "REPORT_DATE_NAME",
+      "reportType": "REPORT_TYPE",
+      "notice": "NOTICE_DATE",
+      "rev": "TOTALOPERATEREVE",
+      "revYoy": "TOTALOPERATEREVETZ",
+      "net": "PARENTNETPROFIT",
+      "netYoy": "PARENTNETPROFITTZ",
+      "eps": "EPSJB",
+      "roe": "ROEJQ",
+      "gross": "XSMLL"
+    }
+  }
+}
