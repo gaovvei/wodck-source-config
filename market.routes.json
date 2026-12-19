@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 2,
+  "revision": 3,
   "endpoints": {
     "tencentQuotes": "http://qt.gtimg.cn/q=",
     "sinaQuotes": "https://hq.sinajs.cn/list=",
@@ -34,7 +34,8 @@
     "tencentHistoryBackup": "https://ifzq.gtimg.cn/appstock/app/fqkline/get",
     "tencentMinuteBackup": "https://ifzq.gtimg.cn/appstock/app/minute/query",
     "eastListBackup": "https://17.push2.eastmoney.com/api/qt/ulist.np/get",
-    "eastListDelay": "https://push2delay.eastmoney.com/api/qt/ulist.np/get"
+    "eastListDelay": "https://push2delay.eastmoney.com/api/qt/ulist.np/get",
+    "tencentHKHistory": "https://web.ifzq.gtimg.cn/appstock/app/hkfqkline/get"
   },
   "reports": {
     "RPTA_WEB_TREASURYYIELD": {
@@ -426,5 +427,26 @@
     }
   ],
   "nodeOverrides": {},
-  "statisticsIds": {}
+  "statisticsIds": {},
+  "history": {
+    "limit": 20000,
+    "cacheMinutes": 15,
+    "cn": [
+      "east",
+      "tencent"
+    ],
+    "hk": [
+      "east",
+      "tencent"
+    ],
+    "us": [
+      "east",
+      "sina"
+    ],
+    "usMarkets": [
+      105,
+      106,
+      107
+    ]
+  }
 }
