@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "endpoints": {
+    "tencentQuotes": "http://qt.gtimg.cn/q=",
+    "sinaQuotes": "https://hq.sinajs.cn/list=",
+    "eastQuotes": "https://push2.eastmoney.com/api/qt/stock/get",
+    "sinaKline": "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData",
+    "sinaGlobalFutures": "https://stock2.finance.sina.com.cn/futures/api/jsonp_v2.php/x/GlobalFuturesService.getGlobalFuturesDailyKLine",
+    "sinaFutures": "https://stock2.finance.sina.com.cn/futures/api/jsonp_v2.php/x/InnerFuturesNewService.getDailyKLine",
+    "sinaUs": "https://stock.finance.sina.com.cn/usstock/api/jsonp_v2.php/var%20x=/US_MinKService.getDailyK",
+    "yahooChart": "https://query1.finance.yahoo.com/v8/finance/chart/",
+    "eastKline": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+    "fred": "https://fred.stlouisfed.org/graph/fredgraph.csv",
+    "eastReports": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+    "statistics": "https://data.stats.gov.cn/dg/website/publicrelease/web/external",
+    "bls": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+    "treasury": "https://datacenter.eastmoney.com/api/data/get",
+    "breadth": "https://push2ex.eastmoney.com/getTopicZDFenBu",
+    "vix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "vixBackup": "https://quote.cnbc.com/quote-html-webservice/quote.htm",
+    "calendar": "https://api-one-wscn.awtmt.com/apiv1/finance/macrodatas",
+    "sectorTrends": "https://push2his.eastmoney.com/api/qt/stock/trends2/get",
+    "search": "https://smartbox.gtimg.cn/s3/",
+    "notices": "https://np-anotice-stock.eastmoney.com/api/security/ann",
+    "research": "https://reportapi.eastmoney.com/report/list",
+    "overseasReports": "https://datacenter.eastmoney.com/securities/api/data/v1/get",
+    "watch": "https://qt.gtimg.cn/q=",
+    "tencentHistory": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+    "tencentMinute": "https://web.ifzq.gtimg.cn/appstock/app/minute/query",
+    "eastList": "https://push2.eastmoney.com/api/qt/ulist.np/get",
+    "flowMinute": "https://push2.eastmoney.com/api/qt/stock/fflow/kline/get",
+    "flowDay": "https://push2.eastmoney.com/api/qt/stock/fflow/daykline/get",
+    "tencentHistoryBackup": "https://ifzq.gtimg.cn/appstock/app/fqkline/get",
+    "tencentMinuteBackup": "https://ifzq.gtimg.cn/appstock/app/minute/query",
+    "eastListBackup": "https://17.push2.eastmoney.com/api/qt/ulist.np/get",
+    "eastListDelay": "https://push2delay.eastmoney.com/api/qt/ulist.np/get"
+  },
+  "reports": {
+    "RPTA_WEB_TREASURYYIELD": {
+      "name": "RPTA_WEB_TREASURYYIELD",
+      "fields": {}
+    },
+    "RPT_BILLBOARD_DAILYDETAILSBUY": {
+      "name": "RPT_BILLBOARD_DAILYDETAILSBUY",
+      "fields": {}
+    },
+    "RPT_BILLBOARD_DAILYDETAILSSELL": {
+      "name": "RPT_BILLBOARD_DAILYDETAILSSELL",
+      "fields": {}
+    },
+    "RPT_CUSTOM_HKF10_FN_MAININDICATORMAX": {
+      "name": "RPT_CUSTOM_HKF10_FN_MAININDICATORMAX",
+      "fields": {}
+    },
+    "RPT_DAILYBILLBOARD_DETAILSNEW": {
+      "name": "RPT_DAILYBILLBOARD_DETAILSNEW",
+      "fields": {}
+    },
+    "RPT_ECONOMY_CPI": {
+      "name": "RPT_ECONOMY_CPI",
+      "fields": {}
+    },
+    "RPT_ECONOMY_GDP": {
+      "name": "RPT_ECONOMY_GDP",
+      "fields": {}
+    },
+    "RPT_ECONOMY_PMI": {
+      "name": "RPT_ECONOMY_PMI",
+      "fields": {}
+    },
+    "RPT_ECONOMY_PPI": {
+      "name": "RPT_ECONOMY_PPI",
+      "fields": {}
+    },
+    "RPT_F10_EH_FREEHOLDERS": {
+      "name": "RPT_F10_EH_FREEHOLDERS",
+      "fields": {}
+    },
+    "RPT_F10_EH_HOLDERNUM": {
+      "name": "RPT_F10_EH_HOLDERNUM",
+      "fields": {}
+    },
+    "RPT_F10_ORG_BASICINFO": {
+      "name": "RPT_F10_ORG_BASICINFO",
+      "fields": {}
+    },
+    "RPT_HKF10_FN_MAININDICATOR": {
+      "name": "RPT_HKF10_FN_MAININDICATOR",
+      "fields": {}
+    },
+    "RPT_HKF10_INFO_ORGPROFILE": {
+      "name": "RPT_HKF10_INFO_ORGPROFILE",
+      "fields": {}
+    },
+    "RPT_USF10_FN_GMAININDICATOR": {
+      "name": "RPT_USF10_FN_GMAININDICATOR",
+      "fields": {}
+    },
+    "RPT_USF10_INFO_ORGPROFILE": {
+      "name": "RPT_USF10_INFO_ORGPROFILE",
+      "fields": {}
+    },
+    "RPT_VALUEANALYSIS_DET": {
+      "name": "RPT_VALUEANALYSIS_DET",
+      "fields": {}
+    }
+  },
+  "fred": {
+    "CPIAUCSL": "CPIAUCSL",
+    "PPIACO": "PPIACO",
+    "DFF": "DFF",
+    "GDP": "GDP",
+    "UNRATE": "UNRATE",
+    "PAYEMS": "PAYEMS",
+    "PCE": "PCE",
+    "INDPRO": "INDPRO",
+    "M2SL": "M2SL",
+    "DGS10": "DGS10",
+    "T10Y2Y": "T10Y2Y",
+    "VIXCLS": "VIXCLS",
+    "HOUST": "HOUST",
+    "RSXFS": "RSXFS",
+    "DTWEXBGS": "DTWEXBGS",
+    "DGS2": "DGS2",
+    "DGS5": "DGS5",
+    "DGS30": "DGS30"
+  },
+  "bls": {
+    "CUUR0000SA0": "CUUR0000SA0",
+    "WPSFD4": "WPSFD4",
+    "LNS14000000": "LNS14000000",
+    "CES0000000001": "CES0000000001"
+  },
+  "parameters": {},
+  "symbols": {
+    "sh000001": "sh000001",
+    "sz399001": "sz399001",
+    "sz399006": "sz399006",
+    "sh000300": "sh000300",
+    "sh000016": "sh000016",
+    "sh000905": "sh000905",
+    "sh000852": "sh000852",
+    "sh000688": "sh000688",
+    "bj899050": "bj899050",
+    "hkHSI": "hkHSI",
+    "hkHSTECH": "hkHSTECH",
+    "usDJI": "usDJI",
+    "usIXIC": "usIXIC",
+    "usINX": "usINX",
+    "nikkei": "int_nikkei",
+    "kospi": "b_KOSPI",
+    "sti": "b_STI",
+    "asx": "b_AS51",
+    "wti": "hf_CL",
+    "brent": "hf_OIL",
+    "gold": "hf_GC",
+    "silver": "hf_SI",
+    "natgas": "hf_NG",
+    "copper": "hf_HG",
+    "au0": "nf_AU0",
+    "ag0": "nf_AG0",
+    "cu0": "nf_CU0",
+    "al0": "nf_AL0",
+    "zn0": "nf_ZN0",
+    "ni0": "nf_NI0",
+    "rb0": "nf_RB0",
+    "hc0": "nf_HC0",
+    "bu0": "nf_BU0",
+    "ru0": "nf_RU0",
+    "fu0": "nf_FU0",
+    "sc0": "nf_SC0",
+    "i0": "nf_I0",
+    "j0": "nf_J0",
+    "jm0": "nf_JM0",
+    "m0": "nf_M0",
+    "c0": "nf_C0",
+    "p0": "nf_P0",
+    "y0": "nf_Y0",
+    "cf0": "nf_CF0",
+    "sr0": "nf_SR0",
+    "ta0": "nf_TA0",
+    "ma0": "nf_MA0",
+    "fg0": "nf_FG0",
+    "usdcny": "fx_susdcny",
+    "usdcnh": "fx_susdcnh",
+    "usdjpy": "fx_susdjpy",
+    "gbpusd": "fx_sgbpusd",
+    "eurusd": "fx_seurusd"
+  }
+}
