@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "revision": 1,
+  "revision": 2,
   "finance": {
     "endpoint": "https://datacenter-web.eastmoney.com/api/data/v1/get",
     "report": "RPT_F10_FINANCE_MAINFINADATA",
-    "periods": 8,
+    "periods": 40,
     "fields": {
       "code": "SECURITY_CODE",
       "secucode": "SECUCODE",
